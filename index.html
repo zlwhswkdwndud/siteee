@@ -92,7 +92,6 @@
       color: #ffffff;
     }
 
-    /* 페이지 전환 애니메이션 클래스 */
     .view-panel {
       display: none;
       opacity: 0;
@@ -180,12 +179,12 @@
     </div>
   </header>
 
-  <main class="relative z-10 flex-1 px-4 py-16 sm:px-6 lg:px-10 flex flex-col justify-center items-center">
-    <div class="mx-auto w-full max-w-5xl flex flex-col justify-center items-center">
+  <main class="relative z-10 flex-1 w-full flex flex-col justify-center items-center px-4 py-16 sm:px-6 lg:px-10">
+    <div class="mx-auto w-full max-w-5xl">
       
-      <div id="view-intro" class="view-panel active w-full flex flex-col justify-center items-center py-12">
-        <section class="text-center w-full flex flex-col items-center justify-center">
-          <div class="mx-auto max-w-3xl px-2 flex flex-col items-center justify-center">
+      <div id="view-intro" class="view-panel active w-full">
+        <section class="text-center w-full">
+          <div class="mx-auto max-w-3xl px-2">
             <div class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-zinc-300 mb-8">
               CODEX Ticket Bot
             </div>
@@ -208,14 +207,14 @@
       </div>
 
       <div id="view-use" class="view-panel w-full">
-        <section class="py-6 flex flex-col items-center w-full mx-auto max-w-5xl">
-          <div class="mb-10 text-center flex flex-col items-center">
+        <section class="w-full">
+          <div class="mb-10 text-left">
             <div class="text-sm font-bold uppercase tracking-[0.32em] text-zinc-500">Manual Guide</div>
             <h1 class="mt-2 text-3xl font-black tracking-[-0.04em] text-white sm:text-5xl">티켓봇 사용법</h1>
-            <p class="mt-4 text-sm sm:text-base text-zinc-300">간단한 사용방법을 안내합니다.</p>
+            <p class="mt-4 text-sm sm:text-base text-zinc-300">서버에 적용하는 간단한 방법을 안내합니다.</p>
           </div>
 
-          <div class="grid gap-6 md:grid-cols-2 w-full max-w-4xl text-left">
+          <div class="grid gap-6 md:grid-cols-2 w-full text-left">
             <div class="glass-panel rounded-[24px] p-6 sm:p-8">
               <div class="flex items-center gap-3">
                 <span class="material-symbols-outlined text-white">tune</span>
@@ -244,14 +243,14 @@
       </div>
 
       <div id="view-update" class="view-panel w-full">
-        <section class="py-6 flex flex-col items-center w-full mx-auto max-w-5xl">
-          <div class="mb-10 flex flex-col items-center text-center gap-4 w-full">
-            <div class="flex flex-col items-center">
+        <section class="w-full">
+          <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between text-left">
+            <div>
               <div class="text-sm font-bold uppercase tracking-[0.32em] text-zinc-500">Patch Notes</div>
               <h1 class="mt-2 text-3xl font-black tracking-[-0.04em] text-white sm:text-5xl">업데이트 소식</h1>
-              <p class="mt-4 text-sm sm:text-base text-zinc-300">티켓봇의 패치 노트를 </p>
+              <p class="mt-4 text-sm sm:text-base text-zinc-300">티켓봇의 최신 패치 내역과 변경 사항을 확인하세요.</p>
             </div>
-            <button id="open-auth-modal" class="shimmer-hover shrink-0 rounded-2xl border border-white/15 bg-white px-5 py-3 text-sm font-bold text-black transition hover:scale-[1.02] mt-2">
+            <button id="open-auth-modal" class="shimmer-hover shrink-0 rounded-2xl border border-white/15 bg-white px-5 py-3 text-sm font-bold text-black transition hover:scale-[1.02]">
               + 추가하기
             </button>
           </div>
@@ -261,7 +260,7 @@
             
             <aside class="glass-panel rounded-[30px] p-6 sm:p-8 sticky top-24 self-start w-full">
               <div class="text-sm font-bold uppercase tracking-[0.32em] text-zinc-500">Release Detail</div>
-              <h2 id="update-preview-title" class="mt-4 text-xl sm:text-2xl font-black tracking-[-0.04em] text-white">소식을 선택해 주세요</h2>
+              <h2 id="update-preview-title" class="mt-4 text-xl sm:text-2xl font-black tracking-[-0.04em] text-white">업데이트 내역 없음</h2>
               <div id="update-preview-date" class="mt-2 font-mono text-xs sm:text-sm text-zinc-500"></div>
               <p id="update-preview-content" class="mt-6 whitespace-pre-line leading-7 text-zinc-300 text-sm sm:text-base">
                 왼쪽 목록에서 패치노트를 누르면 상세 패치 내역을 이곳에서 편리하게 확인할 수 있습니다.
@@ -323,7 +322,8 @@
   <script>
     const ADMIN_ID = "wkdwndud";
     const ADMIN_PASSWORD = "wkdwndud";
-    const STORAGE_KEY = "ticketbot-update-notices-v1";
+    // 새 저장소 이름으로 변경하여 이전 더미 데이터를 완전히 삭제합니다.
+    const STORAGE_KEY = "ticketbot-updates-v2";
 
     const initialUpdates = [];
 
@@ -370,8 +370,8 @@
       updateList.innerHTML = "";
 
       if(!items.length) {
-        updateList.innerHTML = `<div class="glass-panel rounded-[24px] p-6 text-zinc-500 text-sm text-center">등록된 업데이트 내역이 없습니다. 우측 상단 버튼으로 첫 패치를 등록해 보세요!</div>`;
-        previewTitle.textContent = "소식을 선택해 주세요";
+        updateList.innerHTML = `<div class="glass-panel rounded-[24px] p-6 text-zinc-500 text-sm text-center">등록된 업데이트 내역이 없습니다.<br>우측 상단 버튼으로 첫 패치를 등록해 보세요!</div>`;
+        previewTitle.textContent = "업데이트 내역 없음";
         previewDate.textContent = "";
         previewContent.textContent = "왼쪽 목록에서 패치노트를 누르면 상세 패치 내역을 이곳에서 편리하게 확인할 수 있습니다.";
         return;
